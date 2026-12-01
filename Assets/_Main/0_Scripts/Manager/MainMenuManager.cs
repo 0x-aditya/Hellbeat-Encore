@@ -33,27 +33,26 @@ public class MainMenuManager : MonoBehaviour
         SceneManager.LoadScene("FarmLevel");
     }
 
+
     public void ReturnToMainMenu()
     {
-        // Stop all currently playing audio
-        AudioSource[] audioSources =
-            FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
-
-        foreach (AudioSource audio in audioSources)
+        // Stop FMOD music
+        if (RhythmHandler.Instance != null)
         {
-            audio.Stop();
+            RhythmHandler.Instance.StopMusic();
         }
 
-        // Unlock mouse
+        // Unlock mouse cursor
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
         // Restore game speed
         Time.timeScale = 1f;
 
-        // Return to main menu
+        // Load Main Menu
         SceneManager.LoadScene("MainMenu");
     }
+
 
     public void QuitGame()
     {
