@@ -28,12 +28,14 @@ public class PlayerAttack : MonoBehaviour
     private float _lastAttackTime;
     
     private CinemachineImpulseSource  _impulseSource;
+    private Transform _cam;
 
     void Start()
     {
         _animator = GetComponent<Animator>();
         _movement = GetComponent<PlayerMovement>();
         _impulseSource = GetComponent<CinemachineImpulseSource>();
+        _cam = Camera.main.transform;
     }
 
     void Update()
@@ -61,6 +63,7 @@ public class PlayerAttack : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             //RegisterHit.Instance.RegisterHitEvent();
+            LookAtCameraDirection();
             SwordImpact();
             FindAnyObjectByType<SwordRingStrike>().Strike();
             int random = Random.Range(1, numberOfAnimations + 1);
@@ -82,6 +85,16 @@ public class PlayerAttack : MonoBehaviour
             _animator.SetTrigger("Block1");
             _lastAttackTime = Time.time;
         }
+    }
+
+    private void LookAtCameraDirection()
+    {
+        Vector3 forward = _cam.forward;
+        forward.y = 0f;
+
+        if (forward.sqrMagnitude < 0.001f) return;
+
+        transform.rotation = Quaternion.LookRotation(forward.normalized);
     }
 
     public void SwordImpact()
