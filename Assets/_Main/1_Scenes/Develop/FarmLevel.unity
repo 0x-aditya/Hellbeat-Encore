@@ -21711,6 +21711,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::URPPixelCamera
   verticalResolution: 500
+  urpAsset: {fileID: 11400000, guid: 4b83569d67af61e458304325a23e5dfd, type: 2}
+  originalScale: 0.46296296
+  originalFilter: 2
+  saved: 0
 --- !u!114 &1556658267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48013,9 +48017,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonMovement
   inputAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   walkSpeed: 3
-  runSpeed: 6
   rotationSpeed: 12
   gravity: -9.81
+  dashKey: 304
+  dashSpeed: 14
+  dashDuration: 0.2
+  dashCooldown: 0.8
   _cameraTransform: {fileID: 1556658260}
 --- !u!114 &2005896822
 MonoBehaviour:
@@ -49237,6 +49244,63 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2005896822}
   m_SourcePrefab: {fileID: 100100000, guid: 78eaaa463b330c788bf9f1ee774a8290, type: 3}
+--- !u!1001 &5272285159426274656
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6987226017667080475, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7763165239865621409, guid: e7f565b40004408488531822603c0f18, type: 3}
+      propertyPath: m_Name
+      value: Solus_The_Knight
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e7f565b40004408488531822603c0f18, type: 3}
 --- !u!1001 &5532268160579514639
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49323,3 +49387,4 @@ SceneRoots:
   - {fileID: 711955482}
   - {fileID: 2039248232}
   - {fileID: 2088448072}
+  - {fileID: 5272285159426274656}
