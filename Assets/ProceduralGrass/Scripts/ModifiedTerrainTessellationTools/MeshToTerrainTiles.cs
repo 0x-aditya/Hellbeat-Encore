@@ -84,10 +84,10 @@ namespace TerrainTesselationTools
             RecalculateNormals(tilesMesh);
 
             string folderPath = savePath + "/" + gameObject.name;
-            if (!AssetDatabase.IsValidFolder(folderPath))
-            {
-                AssetDatabase.CreateFolder(savePath, gameObject.name);
-            }
+            //if (!AssetDatabase.IsValidFolder(folderPath))
+            //{
+            //    AssetDatabase.CreateFolder(savePath, gameObject.name);
+            //}
 
             foreach (var tilePair in listMeshOffset)
             {
@@ -100,7 +100,7 @@ namespace TerrainTesselationTools
                 TransferNormals(tilesMesh, tileMesh);
                 MoveMeshVertices(tileMesh, tileOffset);
                 GenerateUVs(tileMesh);
-                AssetDatabase.CreateAsset(tileMesh, folderPath + "/" + gameObject.name + x + "_" + y + ".asset");
+                //AssetDatabase.CreateAsset(tileMesh, folderPath + "/" + gameObject.name + x + "_" + y + ".asset");
                 Texture2D heightmapSliced = SliceTexture(heightmapTexture, x, y, numTilesY, numTilesX, folderPath, "heightmap");
                 TerrainTile newTile = Instantiate(tilePrefab, tilePos + new Vector3(0.5f, 0, 0.5f) * tileSize, Quaternion.identity);
                 newTile.gameObject.name = "Tile:" + x + "_" + y;
@@ -141,8 +141,8 @@ namespace TerrainTesselationTools
                     tileDecorated.GeneratePoints();
                 }
             }
-            AssetDatabase.CreateAsset(tilesMesh, folderPath + "/" + gameObject.name + ".asset");
-            AssetDatabase.SaveAssets();
+            //AssetDatabase.CreateAsset(tilesMesh, folderPath + "/" + gameObject.name + ".asset");
+            //AssetDatabase.SaveAssets();
         }
         public Mesh MergeMeshes(List<Mesh> meshes)
         {
@@ -703,9 +703,10 @@ namespace TerrainTesselationTools
             slicedTexture.wrapMode = TextureWrapMode.Mirror;
             slicedTexture.filterMode = FilterMode.Trilinear;
             slicedTexture.Apply();
-            AssetDatabase.CreateAsset(slicedTexture, folderPath + "/" + gameObject.name + x + "_" + y + "_Texture_" + extraName + ".asset");
-            Texture2D loadedTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(folderPath + "/" + gameObject.name + x + "_" + y + "_Texture_" + extraName + ".asset");
-            return loadedTexture;
+            //AssetDatabase.CreateAsset(slicedTexture, folderPath + "/" + gameObject.name + x + "_" + y + "_Texture_" + extraName + ".asset");
+            //Texture2D loadedTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(folderPath + "/" + gameObject.name + x + "_" + y + "_Texture_" + extraName + ".asset");
+            //return loadedTexture;
+            return null;
         }
 
     }

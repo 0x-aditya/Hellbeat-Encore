@@ -99,7 +99,7 @@ namespace TerrainTesselationTools
         public void GeneratePoints(BirdViewUVCalculator birdViewUVCalculator)
         {
             terrainDecorationRenderer.GeneratePoints(birdViewUVCalculator, terrainDecorationsMask, terrainDecorationsExtraData);
-            EditorUtility.SetDirty(terrainDecorationRenderer);
+            //EditorUtility.SetDirty(terrainDecorationRenderer);
         }
         public void SetTerrainDecorationMask(Texture2D mask)
         {

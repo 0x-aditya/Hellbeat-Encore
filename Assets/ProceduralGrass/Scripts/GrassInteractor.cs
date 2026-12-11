@@ -36,7 +36,7 @@ namespace ProceduralGrass
         static GrassInteractorManager()
         {
        //     EditorApplication.playModeStateChanged += PlayModeStateChanged;
-            AssemblyReloadEvents.beforeAssemblyReload += OnBeforeAssemblyReload;
+            //AssemblyReloadEvents.beforeAssemblyReload += OnBeforeAssemblyReload;
         }
 
         //private static void PlayModeStateChanged(PlayModeStateChange obj)

@@ -77,8 +77,8 @@ namespace TerrainTesselationTools
             mesh.RecalculateNormals();
             mesh.RecalculateTangents();
 
-            AssetDatabase.CreateAsset(mesh, savePath +".asset");
-            AssetDatabase.SaveAssets();
+            //AssetDatabase.CreateAsset(mesh, savePath +".asset");
+            //AssetDatabase.SaveAssets();
             Debug.Log("Mesh saved at: " + savePath);
         }
     }

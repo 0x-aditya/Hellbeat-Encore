@@ -26,6 +26,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject swordCollider;
     [SerializeField] private float colliderExistenceTime;
     private float _lastAttackTime;
+    public bool IsBlocking => Input.GetMouseButton(1);
     
     private CinemachineImpulseSource  _impulseSource;
     private Transform _cam;
@@ -62,6 +63,8 @@ public class PlayerAttack : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
+            GetComponentInChildren<AttackHitbox>().DealDamage();
+            print("checkpoint1");
             //RegisterHit.Instance.RegisterHitEvent();
             LookAtCameraDirection();
             SwordImpact();

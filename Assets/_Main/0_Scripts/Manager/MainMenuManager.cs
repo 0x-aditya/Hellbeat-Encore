@@ -20,7 +20,7 @@ public class MainMenuManager : MonoBehaviour
         if (Keyboard.current != null &&
             Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (SceneManager.GetActiveScene().name == "LariTest2")
+            if (SceneManager.GetActiveScene().name == "LariTest1")
             {
                 ReturnToMainMenu();
             }
@@ -30,7 +30,7 @@ public class MainMenuManager : MonoBehaviour
     public void NewGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("LariTest2");
+        SceneManager.LoadScene("LariTest1");
     }
 
 

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public int maxHealth = 100;
+    public int maxHealth = 50;
 
     private int currentHealth;
 
@@ -15,6 +15,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        print("checkpoint2");
         currentHealth -= damage;
 
         Debug.Log(gameObject.name + " Health: " + currentHealth);

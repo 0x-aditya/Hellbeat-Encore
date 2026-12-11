@@ -9,7 +9,7 @@ public class RegisterHit : Singleton<RegisterHit>
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(hitKey))
+        if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetKeyDown(hitKey))
         {
             RegisterHitEvent();
         }
