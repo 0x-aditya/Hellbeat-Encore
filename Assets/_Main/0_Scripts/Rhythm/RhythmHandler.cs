@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using FMODUnity;
 using FMOD.Studio;
 
@@ -25,6 +26,9 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
     [Header("FMOD Music Event")]
     [SerializeField] private EventReference musicEvent;
 
+    [Header("Win Screen")]
+    [SerializeField] private string winSceneName = "WinScreen";
+
     private EventInstance _musicInstance;
     private Bus _masterBus;
 
@@ -38,6 +42,7 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
     private bool _songStarted = false;
     private bool _musicReleased = false;
     private bool _isPaused = false;
+    private bool _gameFinished = false;
 
     private Queue<bool> _beatQueue = new Queue<bool>();
 
@@ -45,19 +50,14 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
     {
         _secondsPerBeat = 60f / bpm;
 
-        // Get FMOD master bus.
         _masterBus = RuntimeManager.GetBus("bus:/");
         _masterBus.setVolume(_masterVolume);
 
-        // Load beat map.
         LoadBeatsFromJSON("BeatMap");
 
-        // Create music instance.
         _musicInstance = RuntimeManager.CreateInstance(musicEvent);
-
         _musicInstance.setVolume(_musicVolume);
 
-        // Start music after delay.
         StartCoroutine(StartSongAfterDelay(startDelay));
     }
 
@@ -69,7 +69,6 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
             return;
 
         _isPaused = paused;
-
         _musicInstance.setPaused(paused);
     }
 
@@ -81,9 +80,7 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
 
         if (!_musicReleased && _musicInstance.isValid())
         {
-            FMOD.RESULT result = _musicInstance.setVolume(_musicVolume);
-
-            Debug.Log("Music Volume: " + _musicVolume + " | " + result);
+            _musicInstance.setVolume(_musicVolume);
         }
     }
 
@@ -95,9 +92,7 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
 
         if (_masterBus.isValid())
         {
-            FMOD.RESULT result = _masterBus.setVolume(_masterVolume);
-
-            Debug.Log("Master Volume: " + _masterVolume + " | " + result);
+            _masterBus.setVolume(_masterVolume);
         }
     }
 
@@ -138,7 +133,9 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
 
         _musicInstance.start();
 
+        // Get the actual FMOD event length.
         EventDescription eventDescription;
+
         _musicInstance.getDescription(out eventDescription);
 
         int lengthMs;
@@ -148,6 +145,8 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
 
         _nextBeatTime = 0f;
         _songStarted = true;
+
+        Debug.Log("Song started. Length: " + _songLength + " seconds");
     }
 
     // LOAD BEAT MAP
@@ -190,46 +189,65 @@ public class RhythmHandler : ScriptLibrary.Singletons.Singleton<RhythmHandler>
 
     void Update()
     {
-        if (!_songStarted || _musicReleased || _isPaused)
+        if (!_songStarted || _musicReleased || _isPaused || _gameFinished)
             return;
 
         PLAYBACK_STATE playbackState;
 
         _musicInstance.getPlaybackState(out playbackState);
 
-        if (playbackState == PLAYBACK_STATE.STOPPED)
-            return;
-
         int positionMs;
 
         _musicInstance.getTimelinePosition(out positionMs);
 
-        float songPosition = (positionMs / 1000f) + latencyOffset;
+        float songPosition = positionMs / 1000f;
 
-        if (songPosition >= _nextBeatTime - travelTime)
+        // FINISH WHEN THE SONG ENDS
+
+        if (songPosition >= _songLength ||
+            playbackState == PLAYBACK_STATE.STOPPED)
         {
-            if (songPosition < _songLength - 1.0f)
+            FinishGame();
+            return;
+        }
+
+        // BEAT SPAWNING
+
+        float adjustedSongPosition = songPosition + latencyOffset;
+
+        if (adjustedSongPosition >= _nextBeatTime - travelTime)
+        {
+            bool shouldPlayBeat =
+                _beatQueue.Count <= 0 || _beatQueue.Dequeue();
+
+            if (shouldPlayBeat)
             {
-                bool shouldPlayBeat =
-                    _beatQueue.Count <= 0 || _beatQueue.Dequeue();
-
-                if (shouldPlayBeat)
-                {
-                    OnSpawn?.Invoke();
-                }
-
-                _nextBeatTime += _secondsPerBeat;
+                OnSpawn?.Invoke();
             }
+
+            _nextBeatTime += _secondsPerBeat;
         }
+    }
 
-        if (songPosition >= _songLength)
-        {
-            _songStarted = false;
+    // FINISH GAME
 
-            StopMusic();
+    private void FinishGame()
+    {
+        if (_gameFinished)
+            return;
 
-            GameManager.Instance.EndGame();
-        }
+        _gameFinished = true;
+
+        Debug.Log("Song completed! Loading Win Screen.");
+
+        StopMusic();
+
+        Time.timeScale = 1f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        SceneManager.LoadScene(winSceneName);
     }
 
     // NOTE SPEED
