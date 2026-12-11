@@ -1,7 +1,5 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.InputSystem;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -15,24 +13,11 @@ public class MainMenuManager : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        if (Keyboard.current != null &&
-            Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            if (SceneManager.GetActiveScene().name == "LariTest1")
-            {
-                ReturnToMainMenu();
-            }
-        }
-    }
-
     public void NewGame()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("LariTest1");
     }
-
 
     public void ReturnToMainMenu()
     {
@@ -52,7 +37,6 @@ public class MainMenuManager : MonoBehaviour
         // Load Main Menu
         SceneManager.LoadScene("MainMenu");
     }
-
 
     public void QuitGame()
     {

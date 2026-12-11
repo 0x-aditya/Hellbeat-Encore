@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,7 +9,9 @@ public class AttackHitbox : MonoBehaviour
     public LayerMask enemyLayer;
 
     private BoxCollider _box;
-    private readonly HashSet<EnemyHealth> _alreadyHit = new HashSet<EnemyHealth>();
+
+    private readonly HashSet<EnemyHealth> _alreadyHit =
+        new HashSet<EnemyHealth>();
 
     void Awake()
     {
@@ -17,11 +20,22 @@ public class AttackHitbox : MonoBehaviour
 
     public void DealDamage()
     {
-        print("checkpoint3");
-        if (!_box) _box = GetComponent<BoxCollider>();
+        // Prevent damage while paused.
+        if (Time.timeScale == 0f)
+            return;
+
+        if (_box == null)
+            _box = GetComponent<BoxCollider>();
+
+        if (_box == null)
+            return;
 
         Vector3 center = transform.TransformPoint(_box.center);
-        Vector3 halfExtents = Vector3.Scale(_box.size * 0.5f, Abs(transform.lossyScale));
+
+        Vector3 halfExtents = Vector3.Scale(
+            _box.size * 0.5f,
+            Abs(transform.lossyScale)
+        );
 
         Collider[] hits = Physics.OverlapBox(
             center,
@@ -36,8 +50,11 @@ public class AttackHitbox : MonoBehaviour
         foreach (Collider hit in hits)
         {
             EnemyHealth health = hit.GetComponent<EnemyHealth>();
-            print("checkpoin4");
-            if (health != null)
+
+            if (health == null)
+                health = hit.GetComponentInParent<EnemyHealth>();
+
+            if (health != null && _alreadyHit.Add(health))
             {
                 health.TakeDamage(damage);
             }
@@ -46,20 +63,28 @@ public class AttackHitbox : MonoBehaviour
 
     private static Vector3 Abs(Vector3 v)
     {
-        return new Vector3(Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z));
+        return new Vector3(
+            Mathf.Abs(v.x),
+            Mathf.Abs(v.y),
+            Mathf.Abs(v.z)
+        );
     }
 
     private void OnDrawGizmosSelected()
     {
         BoxCollider box = GetComponent<BoxCollider>();
-        if (!box) return;
+
+        if (box == null)
+            return;
 
         Gizmos.color = Color.red;
+
         Gizmos.matrix = Matrix4x4.TRS(
             transform.TransformPoint(box.center),
             transform.rotation,
             transform.lossyScale
         );
+
         Gizmos.DrawWireCube(Vector3.zero, box.size);
     }
 }
