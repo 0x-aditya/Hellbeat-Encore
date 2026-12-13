@@ -100,6 +100,11 @@ public class PlayerAttack : MonoBehaviour
             if (hitbox != null)
             {
                 hitbox.DealDamage();
+                print("hit!");
+            }
+            else
+            {
+                print("hitbox for player attack is null");
             }
 
             LookAtCameraDirection();
