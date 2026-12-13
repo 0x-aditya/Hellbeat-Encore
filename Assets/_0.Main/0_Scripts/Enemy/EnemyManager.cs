@@ -51,7 +51,7 @@ public class EnemyManager : ScriptLibrary.Singletons.Singleton<EnemyManager>
         SpawnEnemy();
     }
 
-    private void SpawnEnemy()
+    public void SpawnEnemy()
     {
         if (!enemyPrefab || !player) return;
 
@@ -84,6 +84,7 @@ public class EnemyManager : ScriptLibrary.Singletons.Singleton<EnemyManager>
         if (!found)
         {
             return;
+            print("cannot spawn");
         }
 
         GameObject go = Instantiate(enemyPrefab, pos, Quaternion.identity);

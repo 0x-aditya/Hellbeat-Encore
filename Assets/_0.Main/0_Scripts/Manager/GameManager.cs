@@ -49,7 +49,7 @@ public class GameManager : ScriptLibrary.Singletons.Singleton<GameManager>
     public void UpdateScore2(int score)
     {
         currentScore += score;
-        scoreText2.text = score.ToString();
+        scoreText2.text = currentScore.ToString();
     }
     private IEnumerator LerpTextAlpha(TextMeshProUGUI text, float startAlpha, float endAlpha, float duration)
     {

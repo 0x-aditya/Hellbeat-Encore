@@ -5,13 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/_0.Main/1_Scenes/MainMenu.unity
     guid: c6a09c69a2563444d85b52bb93fe7744
-  - enabled: 1
+  - enabled: 0
     path: Assets/_0.Main/1_Scenes/WinScreen.unity
     guid: 78fc722236f04c447b7d071886e58ebe
-  - enabled: 1
+  - enabled: 0
     path: Assets/_0.Main/1_Scenes/Develop/LariTest1.unity
     guid: 2b3aa4aa5a486820d94d5dbd14aa40f8
   - enabled: 0

@@ -5237,7 +5237,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1092003491}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: ResumeGame
         m_Mode: 1
@@ -21999,7 +21999,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1092003491}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: ReturnToMainMenu
         m_Mode: 1
@@ -27250,7 +27250,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1092003491}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: RestartGame
         m_Mode: 1
@@ -37896,10 +37896,10 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1092003491}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: SetMusicVolume
-        m_Mode: 4
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -37950,8 +37950,8 @@ MonoBehaviour:
   enemies: []
   attackChance: 1
   maxRetries: 10
-  enemyPrefab: {fileID: 0}
-  player: {fileID: 0}
+  enemyPrefab: {fileID: 7731932207071980007, guid: ea4afbdfec5aabc41a4df31eec4a970a, type: 3}
+  player: {fileID: 2005896819}
   minSpawnDistance: 8
   maxSpawnDistance: 15
   respawnDelay: 2
@@ -42923,10 +42923,10 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1092003491}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: SetMasterVolume
-        m_Mode: 4
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -48047,7 +48047,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1092003491}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: RestartGame
         m_Mode: 1
@@ -53395,7 +53395,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1092003491}
         m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
         m_MethodName: ReturnToMainMenu
         m_Mode: 1
@@ -94022,7 +94022,7 @@ PrefabInstance:
     - target: {fileID: 9181129893569612962, guid: 149e115ac23a6d711a32e6cca91b78cc, type: 3}
       propertyPath: orbital
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1459875897}
     m_RemovedComponents:
     - {fileID: 3144024158123093570, guid: 149e115ac23a6d711a32e6cca91b78cc, type: 3}
     m_RemovedGameObjects: []

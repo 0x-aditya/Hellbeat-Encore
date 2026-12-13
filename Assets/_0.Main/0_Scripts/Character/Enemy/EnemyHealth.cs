@@ -36,8 +36,9 @@ public class EnemyHealth : MonoBehaviour
 
         AttackPlayer attack = GetComponent<AttackPlayer>();
 
-        if (EnemyManager.Instance)
-            EnemyManager.Instance.OnEnemyDied(attack);
+
+        EnemyManager.Instance.SpawnEnemy();
+
 
         if (attack)
         {
@@ -46,8 +47,7 @@ public class EnemyHealth : MonoBehaviour
 
         foreach (Collider c in GetComponentsInChildren<Collider>())
             c.enabled = false;
-
-
+        
         Destroy(gameObject);
     }
 }
